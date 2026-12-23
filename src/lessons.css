@@ -733,10 +733,42 @@ code,
   min-width: 0;
 }
 .display {
+  position: relative;
   min-height: 21rem;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+/* 二维码与好友关系图叠放，切换时交叉渐隐渐显 + 缩放 */
+.display .layer {
+  transition:
+    opacity 0.55s var(--ease),
+    transform 0.55s var(--ease);
+  will-change: opacity, transform;
+}
+.display .diagramLayer {
+  width: 100%;
+  opacity: 1;
+  transform: scale(1);
+}
+.display .qrLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.86);
+  pointer-events: none;
+}
+.display.showQR .diagramLayer {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+.display.showQR .qrLayer {
+  opacity: 1;
+  transform: scale(1);
 }
 .display .diagram {
   max-height: 43vh;
@@ -788,12 +820,11 @@ code,
 }
 .join {
   display: block;
-  width: 100%;
+  width: min(100%, 54dvh);
   aspect-ratio: 1;
   border-radius: 0.92rem;
   box-shadow: 0 1rem 5rem #3ccdcc24;
   image-rendering: pixelated;
-  animation: appear 0.45s var(--ease) backwards;
 }
 
 .flight {

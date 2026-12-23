@@ -1,4 +1,4 @@
-// 讲台仅在首次进入题目时创建投票。回看只改变投影，绝不改写已揭晓的票数。
+// 首次进入题目时创建投票；揭晓后回到投票停点，自动开启新一轮并重新显示二维码。
 const liveKeys = new Map()
 function poll(s) {
   const letters = 'ABCD'
@@ -8,7 +8,8 @@ function poll(s) {
     /^127\./.test(location.hostname)
   const fromFile = location.protocol === 'file:'
   let local = !room && beat > 0
-  let host, state, timer, closed, checking = 0, qr = ''
+  let host, state, timer, closed, checking = 0, qr = '', reopening = false
+  const reloaded = performance.getEntriesByType?.('navigation')[0]?.type === 'reload'
   if (room && !screenOnly) {
     try { host = liveKeys.get(room) || localStorage.getItem('host:' + room) } catch {}
   }
@@ -23,8 +24,12 @@ function poll(s) {
       .join('')}</div>
     <div class="reply" aria-live="polite"></div>
     <div class="stats"></div></div>
-    <figure class="viz board"><div class="display">${friendDiagram()}</div></figure>`
+    <figure class="viz board"><div class="display">
+      <div class="layer diagramLayer">${friendDiagram()}</div>
+      <div class="layer qrLayer"><img class="join" alt="手机扫码参与课堂投票"></div>
+    </div></figure>`
   const stats = $('.stats', s), display = $('.display', s), reply = $('.reply', s)
+  const diagram = $('.diagramLayer', s), qrImg = $('.join', s)
   const url = () => (fromFile ? PUBLIC_ORIGIN : location.origin) + '/join/?room=' + room
   function tally() {
     stats.innerHTML = state ? `第 ${state.round} 轮　·　<b>${state.voted}</b> 已投 / ${state.participants} 已加入` : ''
@@ -33,7 +38,12 @@ function poll(s) {
     // 刷新带场次的链接时，先等课堂状态，避免投票期间短暂露出答案。
     if (!local && !state) i = 0
     const results = state?.phase === 'results'
-    const scan = !i && !local && (fromFile || !loopback) && !results
+    const scan = !i && !local && (fromFile || !loopback)
+    // 揭晓后回到投票停点：自动开启新一轮，二维码随即重新可用（刷新页面不重开，保住结果）。
+    if (!i && results && host && !screenOnly && !reopening && !reloaded) {
+      reopening = true
+      refresh('restart').finally(() => { reopening = false; if (!closed && !beat) show(0) })
+    }
     $$('.choice', s).forEach((el, k) => {
       const count = state?.counts?.[k] || 0
       el.classList.toggle('right', i > 0 && k === question.answer)
@@ -44,22 +54,19 @@ function poll(s) {
     tally()
     if (i) {
       reply.innerHTML = `<div class="answer"><b>答案 ${letters[question.answer]}</b>　<span></span></div>`
-      const code = $('img.join', display)
-      explainFriends(display, $('.answer span', s), i)
-      if (code && !still) {
-        code.className = ''
-        code.alt = ''
-        code.style.cssText = 'position:absolute;width:100%;border-radius:.92rem;pointer-events:none'
-        display.append(code)
-        code.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.72) rotateX(20deg)' }],
-          { duration: 440, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = () => code.remove()
-      }
+      display.classList.remove('showQR')
+      explainFriends(diagram, $('.answer span', s), i)
       change(reply)
     } else {
       if (scan && qr) {
-        display.innerHTML = `<img class="join" src="${qr}" alt="手机扫码参与课堂投票">`
-      } else if (!$('[data-person]', display) || $('.friends', display)) display.innerHTML = friendDiagram()
-      reply.innerHTML = results ? '本轮已结束　·　题目回顾' :
+        if (qrImg.getAttribute('src') !== qr) qrImg.src = qr
+        display.classList.add('showQR')
+      } else {
+        display.classList.remove('showQR')
+        if (!$('[data-person]', diagram) || $('.friends', diagram)) diagram.innerHTML = friendDiagram()
+      }
+      reply.innerHTML = reopening ? '正在开启新一轮投票…' :
+        results && !host ? '本轮已结束　·　题目回顾' :
         local ? '先独立判断，再比较这两组数字。' :
         !state ? '正在连接课堂…' :
         loopback ? '本机预览　·　请用局域网地址放映，以便手机扫码。' :
@@ -71,8 +78,9 @@ function poll(s) {
     clearTimeout(timer)
     const prev = state
     try {
-      const data = await rpc(action === 'end' ? 'control' : action, {
-        room, host: action === 'end' ? host : undefined, action, round: state?.round,
+      const control = action === 'end' || action === 'restart'
+      const data = await rpc(control ? 'control' : action, {
+        room, host: control ? host : undefined, action, round: state?.round,
       })
       if (request !== checking || closed) return false
       if (data.host) {
@@ -84,7 +92,7 @@ function poll(s) {
         here.searchParams.set('room', room)
         try { history.replaceState(null, '', here) } catch {}
       }
-      if (!qr && (fromFile || !loopback) && data.phase === 'voting') qr = await window.generateClassroomQR(url())
+      if (!qr && room && (fromFile || !loopback)) qr = await window.generateClassroomQR(url())
       if (closed || request !== checking) return false
       state = data
       if (action === 'end') return true
