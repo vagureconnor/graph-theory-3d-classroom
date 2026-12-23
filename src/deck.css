@@ -1,0 +1,459 @@
+@font-face {
+  font-family: 'Lecture Serif';
+  src: local('SourceHanSerifCN-Heavy'), local('思源宋体 CN Heavy');
+  font-weight: 650 900;
+}
+@font-face {
+  font-family: 'Lecture Sans';
+  src: local('OPPOSans-M'), local('OPPOSans M');
+  font-weight: 400 550;
+}
+@font-face {
+  font-family: 'Lecture Sans';
+  src: local('SourceHanSansCN-Bold'), local('思源黑体 CN Bold');
+  font-weight: 560 900;
+}
+@font-face {
+  font-family: 'Signature';
+  src: local('Slidefontliuyun-Regular'), local('演示流云楷');
+}
+:root {
+  --bg: #060e19;
+  --text: #f1f7fb;
+  --soft: #bed0db;
+  --muted: #92acbd;
+  --line: rgba(158, 207, 225, 0.2);
+  --mint: #71efdf;
+  --gold: #ffb369;
+  --red: #ff8f80;
+  --title: 'Lecture Serif', 'Songti SC', 'STSong', serif;
+  --body: 'Lecture Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --mono: 'SF Mono', Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.18, 0.8, 0.22, 1);
+  font: min(1vw, 1.84vh)/1.55 var(--body);
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.28em;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+pre {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--mint);
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.25s var(--ease),
+    box-shadow 0.2s;
+}
+button:hover {
+  color: var(--mint);
+}
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.35;
+  color: inherit;
+}
+:focus-visible {
+  outline: 0.16rem solid var(--gold);
+  outline-offset: 0.23rem;
+}
+button svg,
+.icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: none;
+}
+[hidden] {
+  display: none !important;
+}
+#space,
+#lens,
+#warp,
+#deck,
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+#space {
+  background:
+    radial-gradient(ellipse 69% 90% at 69% 46%, #0c2637 0%, #091726 54%, transparent 95%),
+    linear-gradient(110deg, #07101d, #040c17);
+}
+#grid {
+  position: absolute;
+  inset: -30%;
+  background-image:
+    linear-gradient(90deg, #bbeaff08 1px, transparent 1px), linear-gradient(#bbeaff08 1px, transparent 1px);
+  background-size: 4.2rem 4.2rem;
+  opacity: .56;
+}
+#space:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.042'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+#warp {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+header,
+footer,
+.slide {
+  width: min(100%, 108rem);
+  margin: auto;
+}
+header,
+footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  padding: 0 4.5rem;
+  gap: 1.4rem;
+  font-size: 1.08rem;
+}
+header {
+  top: 0;
+  height: 11%;
+  color: var(--soft);
+}
+#home {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1.23rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  gap: 0.9rem;
+}
+#home svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--mint);
+}
+#home span {
+  font: 1.2rem var(--mono);
+  color: #638098;
+}
+#part {
+  font-size: 1.05rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  margin-right: auto;
+}
+#part:not(:empty) {
+  border-left: 1px solid var(--line);
+  padding-left: 1.4rem;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+nav button {
+  height: 3rem;
+  min-width: 2.6rem;
+}
+footer {
+  bottom: 0;
+  height: 11%;
+  gap: 1rem;
+}
+#pn {
+  display: flex;
+  align-items: baseline;
+  font: 1.15rem var(--mono);
+  color: var(--muted);
+  gap: 0.7rem;
+}
+#pn b {
+  font-size: 1.55rem;
+  color: var(--text);
+  font-weight: 500;
+}
+#pn span {
+  color: #647d90;
+}
+#progress {
+  flex: 1;
+  display: flex;
+  margin: 0 1.2rem;
+  gap: 0.42rem;
+}
+#progress i {
+  flex: 1;
+  height: 2px;
+  background: #284052;
+  transition: background .55s, box-shadow .55s;
+}
+#progress i:is(:nth-child(3),:nth-child(5),:nth-child(10),:nth-child(14)) {
+  margin-right: .6rem;
+}
+#progress i.seen {
+  background: #44877e;
+}
+#progress i.now {
+  background: var(--mint);
+  box-shadow: 0 0 .86rem #52f0e9b0;
+}
+#position {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--muted);
+  font: 1.08rem var(--mono);
+}
+#position span {
+  font: 1.1rem var(--body);
+  color: var(--soft);
+  margin-right: .6rem;
+}
+#position i {
+  color: #506b80;
+  font-style: normal;
+}
+.slide {
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2.1rem;
+  padding: 0 5.8rem;
+  top: 11%;
+  bottom: 11%;
+  isolation: isolate;
+}
+.slide h1 {
+  font-family: var(--title);
+  font-size: 3.75rem;
+  letter-spacing: -.028em;
+  line-height: 1.22;
+  font-weight: 850;
+  text-wrap: balance;
+}
+.slide h1 em,
+.accent {
+  color: var(--mint);
+  font-style: normal;
+}
+.slide p {
+  line-height: 1.75;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.slide p b {
+  color: var(--text);
+  font-weight: 600;
+}
+.caption {
+  color: var(--muted);
+  font-size: 1.12rem;
+  letter-spacing: 0.035em;
+}
+.hero {
+  overflow: visible;
+  gap: 0;
+}
+.hero h1 {
+  font-size: 6.86rem;
+  line-height: 1.24;
+  letter-spacing: -.036em;
+  font-weight: 700;
+  margin-left: -0.36rem;
+}
+.hero h2 {
+  font-size: 2.36rem;
+  letter-spacing: 0.04em;
+  font-weight: 450;
+  margin: 1rem 0 0;
+  color: #d1e7ef;
+}
+.heroIntro {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  width: max-content;
+  max-width: 100%;
+}
+.hero .tag {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font: 1.12rem var(--mono);
+  letter-spacing: 0.19em;
+  color: var(--mint);
+  margin-bottom: 1.35rem;
+}
+.tag:before {
+  content: '';
+  display: block;
+  height: 1px;
+  width: 3.25rem;
+  background: var(--mint);
+}
+.orb {
+  position: absolute;
+  right: -4rem;
+  width: 65rem;
+  height: 60rem;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.phase {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  font: 500 1.38rem/1.5 var(--body);
+  color: var(--mint);
+  letter-spacing: .045em;
+}
+.phase:before {
+  content: '';
+  width: 2.25rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+@keyframes ink {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes spark {
+  0% {
+    opacity: 0;
+  }
+  30%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes trace {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0.1;
+    transform: translateY(0.5rem) scale(0.95);
+  }
+}
+@keyframes breathe {
+  to {
+    transform: scale(1.05);
+    opacity: 0.32;
+  }
+}
+.draw {
+  stroke-dasharray: 1;
+  animation: ink 0.85s var(--ease) backwards;
+}
+.trace {
+  stroke-dasharray: 0.045 0.955;
+  animation:
+    trace 2.7s linear infinite,
+    spark 2.7s linear infinite;
+}
+.rise {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rise 0.55s var(--ease) backwards;
+}
+.softIn {
+  animation: appear 0.52s var(--ease) backwards;
+}
+.still *,
+.still *:before,
+.still *:after {
+  animation: none !important;
+  transition: none !important;
+}
+.still .trace {
+  display: none;
+}
+.slide[inert] {
+  pointer-events: none;
+}
+#deck {
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+.slide.arriving :is(.draw, .rise, .trace, .dissolve),
+.slide.arriving .copy .softIn,
+.slide[inert] * {
+  animation-play-state: paused;
+}
+#s15.arriving .questions > div {
+  animation-play-state: paused;
+}
+:fullscreen, :fullscreen * {
+  cursor: none;
+}
+:fullscreen nav button, :fullscreen nav svg {
+  cursor: pointer;
+}

@@ -1,0 +1,8 @@
+name = "graph-theory-3d"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "graph-theory-3d-vote"
+database_id = "df34d23e-229b-4ac3-8334-128cf57d393e"

@@ -1,0 +1,243 @@
+@font-face {
+  font-family: 'Lecture Serif';
+  src: local('SourceHanSerifCN-Heavy'), local('思源宋体 CN Heavy');
+  font-weight: 650 900;
+}
+@font-face {
+  font-family: 'Lecture Sans';
+  src: local('OPPOSans-M'), local('OPPOSans M');
+  font-weight: 400 550;
+}
+@font-face {
+  font-family: 'Lecture Sans';
+  src: local('SourceHanSansCN-Bold'), local('思源黑体 CN Bold');
+  font-weight: 560 900;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px/1.62 'Lecture Sans', 'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: #eef6fa;
+  background: #060e19;
+  --mint: #71efdf;
+  --gold: #ffb369;
+  --muted: #a7becd;
+  --border: #345064;
+  color-scheme: dark;
+}
+body {
+  margin: 0 auto;
+  max-width: 600px;
+  min-height: 100svh;
+  padding: calc(22px + env(safe-area-inset-top)) clamp(18px, 5vw, 34px)
+    calc(30px + env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at 80% 8%, #103044 0, transparent 65%);
+}
+header,
+header b {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  font-size: 14px;
+  margin-bottom: clamp(17px, 3svh, 32px);
+}
+header svg {
+  width: 28px;
+  color: var(--mint);
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-family: 'Lecture Serif', 'Songti SC', 'PingFang SC', sans-serif;
+  font-size: clamp(24px, 6.6vw, 34px);
+  letter-spacing: -0.035em;
+  margin: 7px 0 12px;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 550;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  color: var(--mint);
+}
+.compare {
+  font-size: 15px;
+  line-height: 1.85;
+  margin: 10px 0;
+}
+.compare b {
+  color: var(--mint);
+  margin-right: 8px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: #0f2536a8;
+  cursor: pointer;
+  transition:
+    background 0.23s,
+    color 0.23s,
+    transform 0.23s;
+}
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.options {
+  display: grid;
+  gap: 9px;
+  margin: 15px 0;
+}
+.option {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  min-height: 58px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  padding: 10px 14px;
+  overflow: hidden;
+  position: relative;
+  animation: enter 0.42s backwards;
+}
+.option:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.option:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.option:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.option b {
+  color: var(--muted);
+  font:
+    600 18px Menlo,
+    monospace;
+}
+.option span span {
+  display: inline-block;
+}
+.option i {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 14px;
+  font-style: normal;
+}
+.option em {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  transform-origin: left;
+  background: var(--mint);
+  animation: bar 0.85s ease;
+}
+.picked {
+  background: #12464185;
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.picked b {
+  color: var(--mint);
+}
+.correct,
+.correct b {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.correct em {
+  background: var(--gold);
+}
+.send {
+  width: 100%;
+  background: var(--mint);
+  color: #062028;
+  border: 0;
+  min-height: 54px;
+  font-weight: 650;
+  font-size: 17px;
+}
+.send:disabled {
+  opacity: 0.4;
+}
+article {
+  border-left: 3px solid var(--mint);
+  padding-left: 14px;
+  animation: enter 0.48s ease;
+}
+article strong {
+  color: var(--mint);
+}
+article p {
+  font-size: 15px;
+  color: #c3d6df;
+}
+.mean {
+  margin: 9px 0;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 15px;
+}
+.frequency {
+  display: grid;
+  grid-template-columns: 4em 1fr;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 14px;
+  color: var(--soft, #c3d6df);
+}
+.frequency i {
+  height: 8px;
+  background: var(--gold);
+  transform-origin: left;
+  animation: bar 1s ease;
+}
+.frequency i:last-child {
+  width: 1%;
+  background: var(--mint);
+}
+#notice {
+  color: var(--gold);
+}
+@keyframes enter {
+  from {
+    opacity: 0.2;
+    transform: translateY(14px);
+  }
+}
+@keyframes bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
